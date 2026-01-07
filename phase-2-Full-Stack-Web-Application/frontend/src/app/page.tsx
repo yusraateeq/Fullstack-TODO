@@ -14,7 +14,6 @@ import { Task } from "@/types/task";
 import { toast } from "sonner";
 import {
   LogOut,
-  ListTodo,
   ArrowRight,
   Shield,
   Zap,
