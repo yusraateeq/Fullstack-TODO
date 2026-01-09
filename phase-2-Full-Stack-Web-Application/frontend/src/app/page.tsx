@@ -114,7 +114,7 @@ export default function Home() {
   // Authenticated - Show Tasks Dashboard
   if (isAuthenticated) {
     return (
-      <div className="min-h-screen bg-black text-foreground relative overflow-hidden font-sans selection:bg-primary/30 selection:text-white perspective-[2000px]">
+      <div className="min-h-screen bg-gradient-to-b from-black via-neutral-900 to-neutral-950 text-foreground relative overflow-hidden font-sans selection:bg-primary/30 selection:text-white perspective-[2000px]">
 
         {/* Living Background Layer */}
         <div className="fixed inset-0 pointer-events-none z-0">
@@ -206,7 +206,7 @@ export default function Home() {
               className="mb-10 text-center"
             >
               <h1 className="text-4xl md:text-5xl font-black text-white uppercase tracking-tight mb-2">
-                Your <span className="text-orange-500">Dashboard</span>
+                Your <span className="bg-clip-text text-transparent bg-gradient-to-r from-orange-400 to-red-500">Dashboard</span>
               </h1>
               <p className="text-white/40 text-sm font-medium">
                 Manage your objectives and maintain focus.
@@ -228,15 +228,24 @@ export default function Home() {
               >
                 <div className="relative rounded-3xl border border-white/10 bg-black/40 backdrop-blur-2xl overflow-hidden min-h-[550px] flex flex-col shadow-2xl transition-all duration-500">
                   {/* Panel Header */}
-                  <div className="h-14 border-b border-white/5 bg-white/5 flex items-center px-6">
+                  <div className="h-14 bg-gradient-to-r from-orange-900/30 to-transparent flex items-center px-6">
                     <span className="text-sm font-bold text-white uppercase tracking-widest">
                       Active Tasks
                     </span>
                   </div>
 
-                  {/* Panel Content */}
-                  <div className="p-2 flex-1">
-                    <TaskList key={refreshTrigger} />
+                  {/* Panel Content (refined layout only, colors unchanged) */}
+                  <div className="p-2 flex-1 flex flex-col gap-4">
+                    <div className="flex items-center justify-between px-3 text-sm text-white/60">
+                      <div className="font-mono text-xs font-bold">1 TASK</div>
+                      <div className="font-mono text-xs font-bold text-orange-400">0 COMPLETED</div>
+                    </div>
+
+                    <div className="flex-1 overflow-auto">
+                      <div className="space-y-4">
+                        <TaskList key={refreshTrigger} />
+                      </div>
+                    </div>
                   </div>
                 </div>
               </motion.div>
@@ -254,16 +263,19 @@ export default function Home() {
               >
 
                 {/* Input Module */}
-                <div className="relative rounded-3xl border border-white/10 bg-white/5 overflow-hidden backdrop-blur-xl shadow-xl">
+                <div className="relative rounded-3xl border border-orange-600/30 bg-gradient-to-br from-neutral-900/60 to-black/30 overflow-hidden backdrop-blur-xl shadow-xl">
                   <div className="p-1">
-                    <div className="bg-black/40 border border-white/5 rounded-2xl p-6">
-                      <div className="flex items-center gap-3 mb-6">
-                        <div className="p-2 rounded-xl bg-orange-500/10 text-orange-500">
-                          <Hammer className="h-5 w-5" />
+                    <div className="relative rounded-2xl p-6 bg-neutral-900/60 border border-orange-600/20">
+                      <div className="absolute -top-3 left-6 px-3 py-1 bg-black/60 rounded-full text-xs font-bold text-orange-300 uppercase tracking-wider">[ COMMAND_CENTER ]</div>
+
+                      <div className="mt-6 space-y-4">
+                        <div className="p-4 bg-black/20 border border-white/5 rounded-lg font-mono text-sm text-white/60">&gt; [ INPUT_OBJECTIVE ]</div>
+                        <div className="p-4 bg-black/10 border border-white/6 rounded-lg font-mono text-sm text-white/60">&gt; [ CONTEXT_FLOW ]</div>
+
+                        <div className="pt-2">
+                          <TaskForm onTaskCreated={handleTaskCreated} />
                         </div>
-                        <h3 className="text-sm font-bold text-white uppercase tracking-widest">New Task</h3>
                       </div>
-                      <TaskForm onTaskCreated={handleTaskCreated} />
                     </div>
                   </div>
                 </div>
@@ -286,7 +298,7 @@ export default function Home() {
 
                   <div className="text-center pt-8">
                     <p className="text-[10px] font-black uppercase tracking-[0.5em] text-white/20">
-                      FORGED_BY_MUJTABA
+                      FORGED_BY_Yusra
                     </p>
                   </div>
                 </div>
